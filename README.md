@@ -4,7 +4,7 @@ Deterministic generator of worlds, universes, maps, and regions for
 tabletop, RPG, and video game use: the same seed always produces the same
 content.
 
-Live at [mundus.northernarchive.com](https://mundus.northernarchive.com).
+Live at [mundus.noverso.es](https://mundus.noverso.es).
 
 ## Pages
 
