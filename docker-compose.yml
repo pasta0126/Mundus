@@ -12,9 +12,21 @@ services:
       - proxy
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.mundus-web.rule=Host(`mundus.northernarchive.com`)"
+      - "traefik.http.routers.mundus-web.rule=Host(`mundus.noverso.es`)"
       - "traefik.http.routers.mundus-web.entrypoints=websecure"
       - "traefik.http.routers.mundus-web.tls.certresolver=le"
+      - "traefik.http.routers.mundus-web.tls.domains[0].main=mundus.noverso.es"
+      - "traefik.http.routers.mundus-web.service=mundus-web"
+      # Dominio antiguo: solo redirige a mundus.noverso.es (302 mientras dura la migración;
+      # el router se mantiene para que su certificado se siga renovando).
+      - "traefik.http.routers.mundus-web-old.rule=Host(`mundus.northernarchive.com`)"
+      - "traefik.http.routers.mundus-web-old.entrypoints=websecure"
+      - "traefik.http.routers.mundus-web-old.tls.certresolver=le"
+      - "traefik.http.routers.mundus-web-old.middlewares=mundus-web-to-noverso"
+      - "traefik.http.routers.mundus-web-old.service=mundus-web"
+      - "traefik.http.middlewares.mundus-web-to-noverso.redirectregex.regex=^https?://mundus\\.northernarchive\\.com/(.*)"
+      - "traefik.http.middlewares.mundus-web-to-noverso.redirectregex.replacement=https://mundus.noverso.es/$${1}"
+      - "traefik.http.middlewares.mundus-web-to-noverso.redirectregex.permanent=false"
       - "traefik.http.services.mundus-web.loadbalancer.server.port=80"
 
   mundus-api:
